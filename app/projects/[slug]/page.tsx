@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Aura, GlassTitle, Traces } from "../../components/Backdrop";
+import { PipelineDiagram } from "../../components/Diagrams";
 import { Walkthrough } from "../../components/Walkthrough";
 import { projects } from "../../content";
 
@@ -22,50 +24,58 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (index === -1) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const tints = ["tint-blue", "tint-amber", "tint-cyan"];
 
   return (
     <article>
-      <header className="case-hero">
-        <div className="wrap-wide">
+      <header className="page-hero">
+        <Aura />
+        <Traces variant="hero" />
+        <div className="w">
           <Link className="crumb" href="/projects">All work</Link>
-          <h1 className="title-1">{project.title}</h1>
+          <GlassTitle as="h1" text={project.title} />
           <p className="lede">{project.short}</p>
           <dl className="facts">
-            <div><dt>When</dt><dd>{project.date}</dd></div>
-            <div><dt>My role</dt><dd>{project.role}</dd></div>
-            <div>
-              <dt>Code</dt>
-              <dd>{project.repo ? <a href={project.repo}>View on GitHub</a> : project.codeNote ?? "Available on request"}</dd>
-            </div>
+            <div className="glass solid"><dt>When</dt><dd>{project.date}</dd></div>
+            <div className="glass solid"><dt>My role</dt><dd>{project.role}</dd></div>
+            <div className="glass solid"><dt>Core stack</dt><dd>{project.stack.slice(0, 3).join(", ")}</dd></div>
+            <div className="glass solid"><dt>Code</dt><dd>{project.repo ? <a href={project.repo}>View on GitHub</a> : project.codeNote ?? "Available on request"}</dd></div>
           </dl>
         </div>
       </header>
 
-      <section className="section night">
-        <div className="wrap-wide">
-          <div className="section-head">
-            <h2 className="title-2">See it work</h2>
-            <p className="lede">Press play, or click any step to jump to it.</p>
-          </div>
+      <section className="sec deep on-dark" aria-labelledby="run-title">
+        <Aura />
+        <Traces variant="wave" />
+        <div className="w">
+          <GlassTitle id="run-title" text="See it work" className="h2" />
+          <p className="sub">Press play, or click any step to jump to it.</p>
           <Walkthrough scenarios={project.scenarios} title={project.title} />
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap-wide problem">
-          <h2 className="title-2">The problem</h2>
-          <p>{project.problem}</p>
+      <section className="sec">
+        <Aura />
+        <div className="w problem">
+          <GlassTitle text="The problem" className="h2" />
+          <div>
+            <p>{project.problem}</p>
+            <ul className="chips" style={{ marginTop: 24, listStyle: "none" }}>
+              {project.outcome.map((o) => <li key={o} className="chip" style={{ fontSize: 14, padding: "8px 14px", borderRadius: 12 }}>{o}</li>)}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="section mist">
-        <div className="wrap-wide">
-          <div className="section-head">
-            <h2 className="title-2">How it works</h2>
-          </div>
-          <ol className="flow">
-            {project.how.map((item) => (
-              <li key={item.title}>
+      <section className="sec alt">
+        <Aura />
+        <div className="w">
+          <GlassTitle text="How it works" className="h2" />
+          <p className="sub">The pipeline end to end. Orange packets are data moving between stages.</p>
+          <div className="pipeline glass solid"><PipelineDiagram stages={project.flow} id={`pl-${project.slug}`} /></div>
+          <ol className="steps">
+            {project.how.map((item, i) => (
+              <li key={item.title} className={`glass ${tints[i % 3]}`}>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
@@ -74,38 +84,37 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap-wide">
-          <div className="section-head">
-            <h2 className="title-2">Decisions worth asking me about</h2>
-          </div>
+      <section className="sec">
+        <Aura />
+        <Traces variant="wave" />
+        <div className="w">
+          <GlassTitle text="Decisions worth asking me about" className="h2" />
+          <p className="sub">Open any question to read my answer.</p>
           <div className="decisions">
-            {project.decisions.map((item) => (
-              <div key={item.q}>
-                <h3>{item.q}</h3>
+            {project.decisions.map((item, i) => (
+              <details key={item.q} className={`glass ${tints[i % 3]}`} open={i === 0}>
+                <summary>{item.q}</summary>
                 <p>{item.a}</p>
-              </div>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section tight mist">
-        <div className="wrap-wide">
-          <h2 className="title-3">Built with</h2>
-          <ul className="stack-list" style={{ marginTop: 18 }}>
-            {project.stack.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section tight">
-        <div className="wrap-wide next-case">
-          <div>
-            <p className="muted small">Next project</p>
-            <p className="title-3">{next.title}</p>
+      <section className="sec tight">
+        <Aura />
+        <div className="w">
+          <div className="layer glass solid" style={{ marginBottom: 20 }}>
+            <h4>Built with</h4>
+            <div className="chips">{project.stack.map((s) => <span key={s} className="chip" style={{ fontSize: 14, padding: "6px 12px" }}>{s}</span>)}</div>
           </div>
-          <Link className="pill" href={`/projects/${next.slug}`}>Open next project</Link>
+          <div className="next-case glass dark on-dark">
+            <div>
+              <span style={{ color: "#a9bbd1", fontSize: 14 }}>Next project</span>
+              <div className="t">{next.title}</div>
+            </div>
+            <Link className="btn hot" href={`/projects/${next.slug}`}>Open next project</Link>
+          </div>
         </div>
       </section>
     </article>

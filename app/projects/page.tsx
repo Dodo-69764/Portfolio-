@@ -1,54 +1,35 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Aura, GlassTitle, Traces } from "../components/Backdrop";
+import { WorkGrid } from "../components/WorkGrid";
 import { earlierWork, projects } from "../content";
 
 export const metadata: Metadata = {
   title: "Work | Danyal Memon",
-  description: "Case studies of LLM, RAG, agent, voice and computer vision systems built by Danyal Memon."
+  description: "Case studies of LLM, RAG, agent, speech and computer vision systems, each with an interactive walkthrough."
 };
 
 export default function ProjectsPage() {
   return (
     <>
-      <section className="case-hero">
-        <div className="wrap">
-          <h1 className="title-1">Work</h1>
-          <p className="lede">
-            Six systems I designed and built, each with a step-by-step walkthrough and the trade-offs I made along the way.
-          </p>
+      <section className="page-hero">
+        <Aura />
+        <Traces variant="wave" />
+        <div className="w split">
+          <GlassTitle as="h1" text="Systems I've built and shipped." />
+          <p className="lede">Six case studies. Each one has a step-by-step walkthrough you can play, the pipeline drawn out, and the trade-offs I made along the way.</p>
         </div>
       </section>
-
-      <section className="section mist tight">
-        <div className="wrap-wide tiles">
-          {projects.map((project, index) => (
-            <Link key={project.slug} className={`tile${index === 0 ? " feature" : ""}`} href={`/projects/${project.slug}`}>
-              {index === 0 ? <div className="glow" aria-hidden="true" /> : null}
-              <div className="tile-body">
-                <h3>{project.title}</h3>
-                <p>{project.short}</p>
-              </div>
-              <div className="tile-foot">
-                <span className="tile-stack">{project.date}. {project.stack.slice(0, 4).join(", ")}</span>
-                <span className="more">Open</span>
-              </div>
-            </Link>
-          ))}
-        </div>
+      <section className="sec tight" style={{ paddingTop: 0 }}>
+        <Aura />
+        <div className="w"><WorkGrid projects={projects} /></div>
       </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 className="title-2">Earlier projects</h2>
-            <p className="lede">Smaller builds from 2024 and 2025, mostly computer vision.</p>
-          </div>
+      <section className="sec alt">
+        <div className="w">
+          <GlassTitle text="Earlier projects" className="h2" />
+          <p className="sub">Smaller builds from 2024 and 2025, mostly computer vision.</p>
           <div className="earlier">
             {earlierWork.map((item) => (
-              <div key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+              <div key={item.title} className="glass solid"><h3>{item.title}</h3><p>{item.text}</p></div>
             ))}
           </div>
         </div>

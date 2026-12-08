@@ -27,6 +27,8 @@ export type Project = {
   repo?: string;
   codeNote?: string;
   problem: string;
+  flow: string[];
+  outcome: string[];
   how: { title: string; text: string }[];
   decisions: { q: string; a: string }[];
   scenarios: Scenario[];
@@ -72,15 +74,6 @@ export const experience = [
       "Fine-tuned Stable Diffusion (sdxl-turbo) with LoRA for image generation.",
       "Ran knowledge-sharing sessions on ML tools and practices for the team."
     ]
-  },
-  {
-    role: "Content Writer",
-    company: "Skyscrapers",
-    place: "Islamabad",
-    dates: "2021 to 2024",
-    points: [
-      "Wrote SEO blogs and research-based articles around target keywords supplied by the SEO team."
-    ]
   }
 ];
 
@@ -90,6 +83,13 @@ export const education = {
   dates: "2017 to 2025",
   thesis: "Optimizing Solar Panel Placement Using Computer Vision"
 };
+
+export const stackLayers = [
+  { group: "Models", items: ["LLaMA-3", "Gemma", "Qwen2.5", "YOLO", "SAM", "CLIP", "Stable Diffusion"] },
+  { group: "Retrieval and agents", items: ["RAG", "ChromaDB", "Qdrant", "LangChain", "Flowise", "Tool calling"] },
+  { group: "Serving", items: ["FastAPI", "Webhooks", "Async jobs", "Ollama", "faster-whisper"] },
+  { group: "Shipping", items: ["Docker", "GCP Cloud Run", "AWS", "Git", "Claude Code"] }
+];
 
 export const skills = [
   { group: "Languages", items: ["Python"] },
@@ -116,6 +116,8 @@ export const projects: Project[] = [
     role: "Sole developer, design to deployment",
     stack: ["FastAPI", "Gemma 27B", "pdfplumber", "PyMuPDF", "OCR", "SQLAlchemy", "Docker"],
     codeNote: "Private repository. Code walkthrough available on request.",
+    flow: ["Accept job", "Extract text", "Load history", "Grade", "Webhook"],
+    outcome: ["Accepts any mix of PDF, DOCX, Excel and image evidence in one request.", "Answers instantly, then delivers the result by webhook with retries and backoff.", "Grades with a role that fits the evidence type, in English and Arabic."],
     problem:
       "Compliance teams review evidence by hand: a policy PDF, a dashboard screenshot, a config export, all checked against one control at a time. It is slow, and two reviewers rarely grade the same evidence the same way. The goal was a service a compliance platform could call with the evidence and get back a consistent grade, the gaps and what to fix, in English and Arabic.",
     how: [
@@ -218,6 +220,8 @@ export const projects: Project[] = [
     role: "Sole developer",
     stack: ["Python", "FastAPI", "Gemma", "Flowise", "Tesseract", "pdf parsing"],
     codeNote: "Private repository. Code walkthrough available on request.",
+    flow: ["Request", "Source", "Approve", "Receive", "Match", "Pay"],
+    outcome: ["Seven agents, each with typed inputs and outputs, exposed as FastAPI endpoints.", "The LLM only reads unstructured text. Money decisions are deterministic rules.", "A full run goes from a one-line request to a scheduled payment and a cycle report."],
     problem:
       "In most finance teams a purchase passes through requisition, sourcing, approval, receiving, invoice matching and payment, with someone copying details between each step. The idea was to give every stage its own agent, keep the hand-offs structured, and leave humans only the decisions that need them.",
     how: [
@@ -275,6 +279,8 @@ export const projects: Project[] = [
     role: "Sole developer",
     stack: ["LLaMA-3-8B", "CLIP", "BLIP", "EasyOCR", "TF-IDF", "Selenium", "FastAPI"],
     repo: "https://github.com/Dodo-69764/Market_One",
+    flow: ["Query", "Understand", "Collect", "Rank", "Serve"],
+    outcome: ["One search across Daraz and other Pakistani shops.", "Works from a typed sentence or a product photo.", "Text ranked with TF-IDF, photos ranked by CLIP similarity."],
     problem:
       "Comparing a product across Daraz and smaller shops means typing the same search into every site, and the names never match exactly. Searching from a photo is harder still. Market One takes a messy query or a picture and returns one ranked list across sources.",
     how: [
@@ -329,6 +335,8 @@ export const projects: Project[] = [
     role: "Sole developer",
     stack: ["Silero VAD", "faster-whisper", "Qwen2.5-7B", "Ollama", "Kokoro TTS", "FastAPI", "SQLite"],
     codeNote: "Private project. Code walkthrough available on request.",
+    flow: ["Listen", "Transcribe", "Decide", "Speak", "Record"],
+    outcome: ["Handles full confirmation calls in Urdu.", "Runs entirely on one 8 GB GPU, with no per-minute cloud cost.", "Every call is logged with its outcome and transcript."],
     problem:
       "Pakistani online shops lose money on fake or forgotten cash-on-delivery orders, so call-centre staff phone every customer before dispatch. The calls are short and repetitive. The aim was an agent that makes those calls in Urdu, entirely on local hardware, with no per-minute cloud bills and no customer audio leaving the machine.",
     how: [
@@ -372,6 +380,8 @@ export const projects: Project[] = [
     date: "December 2024",
     role: "Lead developer. Won first place among 50+ teams and became my BS thesis",
     stack: ["YOLOv7", "SAM", "OpenCV", "Landsat API", "Python"],
+    flow: ["Find roofs", "Outline", "Measure", "Fit panels", "Estimate"],
+    outcome: ["First place among 50+ teams in an inter-university AI challenge.", "Became my BS thesis.", "Yield estimates within 5% of physical testing."],
     problem:
       "Before anyone climbs a roof, a solar installer wants to know how many panels fit and what they would produce. Doing that from satellite imagery means finding each roof, measuring the part you can actually use and combining it with how much sun the area gets.",
     how: [
@@ -405,6 +415,8 @@ export const projects: Project[] = [
     role: "Sole developer",
     stack: ["RAG", "Qdrant", "Ollama", "Semantic chunking", "Python"],
     codeNote: "Code walkthrough available on request.",
+    flow: ["Chunk", "Index", "Retrieve", "Explain"],
+    outcome: ["Runs fully offline on a local model.", "Keeps every clause whole with semantic chunking.", "Explains each flagged clause in plain language."],
     problem:
       "Most people sign contracts without reading the risky parts, and legal review is expensive. FinePrint gives a first pass that points to the clauses that matter, running fully on a local model so the contract never leaves the machine.",
     how: [
