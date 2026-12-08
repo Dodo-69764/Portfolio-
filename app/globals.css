@@ -622,3 +622,21 @@ h3.gt { -webkit-text-stroke-width: .6px; color: rgba(255,255,255,.86); }
 .site-footer .base { border-top-color: rgba(18,35,58,.12); }
 .aura.page i { opacity: .5; }
 .node.c-Engineering .ring { border-color: rgba(201,211,222,.6); }
+
+/* Muted pastel orbs drifting behind the whole site */
+.aura.page i { filter: blur(60px); opacity: .5; mix-blend-mode: screen; animation-name: orb; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.aura.page i:nth-child(1) { width: 620px; height: 620px; left: -8%; top: 4%; background: radial-gradient(circle, #8f86c9 0%, rgba(143,134,201,.45) 45%, transparent 70%); animation-duration: 26s; }
+.aura.page i:nth-child(2) { width: 540px; height: 540px; right: -6%; top: 30%; background: radial-gradient(circle, #b88aa0 0%, rgba(184,138,160,.45) 45%, transparent 70%); animation-duration: 31s; animation-delay: -8s; }
+.aura.page i:nth-child(3) { width: 560px; height: 560px; left: 30%; bottom: -12%; top: auto; background: radial-gradient(circle, #6fa6a8 0%, rgba(111,166,168,.45) 45%, transparent 70%); animation-duration: 29s; animation-delay: -14s; }
+.aura.page i:nth-child(4) { width: 480px; height: 480px; right: 22%; top: -8%; background: radial-gradient(circle, #6f8fc4 0%, rgba(111,143,196,.45) 45%, transparent 70%); animation-duration: 24s; animation-delay: -5s; }
+.aura.page i:nth-child(5) { width: 440px; height: 440px; left: 8%; top: 58%; background: radial-gradient(circle, #a497c4 0%, rgba(164,151,196,.4) 45%, transparent 70%); animation-duration: 34s; animation-delay: -18s; }
+.aura.page i:nth-child(6) { width: 400px; height: 400px; right: 4%; bottom: 4%; background: radial-gradient(circle, #c29a8a 0%, rgba(194,154,138,.38) 45%, transparent 70%); animation-duration: 28s; animation-delay: -11s; }
+.aura.page i:nth-child(7) { width: 360px; height: 360px; left: 48%; top: 22%; background: radial-gradient(circle, #7f9fb8 0%, rgba(127,159,184,.38) 45%, transparent 70%); animation-duration: 37s; animation-delay: -21s; }
+@keyframes orb {
+  0% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(90px, -50px) scale(1.08); }
+  50% { transform: translate(-40px, 70px) scale(.94); }
+  75% { transform: translate(-100px, -30px) scale(1.05); }
+  100% { transform: translate(60px, 40px) scale(1); }
+}
+html { background: none; }

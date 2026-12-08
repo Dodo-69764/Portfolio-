@@ -2,7 +2,7 @@
 export function PageAura() {
   return (
     <div className="aura page" aria-hidden="true">
-      <i /><i /><i /><i /><i />
+      <i /><i /><i /><i /><i /><i /><i />
     </div>
   );
 }
