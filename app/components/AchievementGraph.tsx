@@ -38,7 +38,7 @@ const legend = [
   { label: "Science", color: "#1b9fc6" },
   { label: "Innovation", color: "#e8590c" },
   { label: "Leadership", color: "#8b5cf6" },
-  { label: "Engineering", color: "#12233a" },
+  { label: "Engineering", color: "#c9d3de" },
   { label: "Impact", color: "#1f9d55" }
 ];
 
@@ -61,7 +61,7 @@ export function AchievementGraph() {
     <>
       <div className="graph-scroll">
         <div
-          className="stage glass solid"
+          className="stage glass"
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             setPointer({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });

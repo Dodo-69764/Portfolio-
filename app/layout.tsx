@@ -4,6 +4,7 @@ import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-sans/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
+import { PageAura } from "./components/Backdrop";
 import { GlassDefs, GlassPointer } from "./components/Glass";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -21,12 +22,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }
 };
 
-export const viewport: Viewport = { themeColor: "#eef2f6" };
+export const viewport: Viewport = { themeColor: "#0b1626" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
+        <PageAura />
         <GlassDefs />
         <GlassPointer />
         <SiteHeader />

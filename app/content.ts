@@ -53,27 +53,21 @@ export const certificatesPdfHref = "/assets/Daniyal-certificates.pdf";
 
 export const experience = [
   {
-    role: "ML Intern",
-    company: "Red Buffer",
-    place: "Islamabad",
-    dates: "June 2025 to present",
-    points: [
-      "Develop LLM pipelines with LLaMA-3 and Gemma through Hugging Face and LangChain.",
-      "Build FastAPI services, containerise them with Docker and wire up RAG workflows on ChromaDB.",
-      "Build internal tool interfaces in Streamlit and Next.js."
-    ]
-  },
-  {
     role: "Machine Learning Engineer",
     company: "Sabhi, Identity for All",
     place: "Islamabad",
-    dates: "July 2025 to June 2026",
+    dates: "July 2025 to present",
+    summary:
+      "Sabhi is an identity verification (KYC) startup. I build the ML behind it, from retrieval systems to vision models, and take each one from prototype to a service the team can call.",
     points: [
-      "Built RAG pipelines with LLaMA-3, ChromaDB and LangChain, served through FastAPI on GCP Cloud Run.",
-      "Worked on YOLO and SAM pipelines that find rooftops and usable solar area in aerial images.",
-      "Fine-tuned Stable Diffusion (sdxl-turbo) with LoRA for image generation.",
-      "Ran knowledge-sharing sessions on ML tools and practices for the team."
-    ]
+      "Built RAG pipelines with LLaMA-3, ChromaDB and LangChain, served through FastAPI and deployed with Docker on GCP Cloud Run.",
+      "Built liveness detection for face verification, so the identity flow can tell a live person from a photo or screen.",
+      "Worked on YOLO and SAM pipelines that find rooftops and usable solar area in aerial images, including the maths that turns segmentation masks into boxes and areas.",
+      "Integrated LLaMA-3 and Gemma through Hugging Face and LangChain into internal tools, with Streamlit front ends for the team.",
+      "Fine-tuned Stable Diffusion (sdxl-turbo) with LoRA for image generation tasks.",
+      "Managed datasets and training scripts, and ran knowledge-sharing sessions on ML tools and practices."
+    ],
+    tools: ["LLaMA-3", "Gemma", "LangChain", "ChromaDB", "FastAPI", "Docker", "GCP Cloud Run", "YOLO", "SAM", "Stable Diffusion"]
   }
 ];
 

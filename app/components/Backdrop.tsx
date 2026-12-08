@@ -1,9 +1,15 @@
-export function Aura() {
+// One fixed colour field behind the whole site, so sections never cut it off.
+export function PageAura() {
   return (
-    <div className="aura" aria-hidden="true">
-      <i /><i /><i /><i />
+    <div className="aura page" aria-hidden="true">
+      <i /><i /><i /><i /><i />
     </div>
   );
+}
+
+// Sections used to carry their own aura; the shared fixed one replaces them.
+export function Aura() {
+  return null;
 }
 
 const variants = {

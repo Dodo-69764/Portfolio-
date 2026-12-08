@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Aura, GlassTitle, Traces } from "./components/Backdrop";
 import { HeroDiagram } from "./components/Diagrams";
 import { ProjectCard } from "./components/ProjectCard";
-import { experience, projects, resumeHref, stackLayers } from "./content";
+import { Experience } from "./components/Experience";
+import { projects, resumeHref, stackLayers } from "./content";
 
 const recognition = [
   { big: "1st", text: "Inter-university AI challenge, 50+ teams, 2024", tint: "tint-amber" },
@@ -41,9 +42,9 @@ export default function HomePage() {
               </p>
             </div>
           </section>
-          <div className="strip glass solid">
-            <div><b>Red Buffer</b>ML Intern, now</div>
-            <div><b>Sabhi</b>ML Engineer, 2025 to 2026</div>
+          <div className="strip glass">
+            <div><b>Sabhi</b>ML Engineer, now</div>
+            <div><b>6 case studies</b>Each with a walkthrough</div>
             <div><b>Iqra University</b>BS Telecom, solar thesis</div>
             <div><b>1st of 50+ teams</b>Inter-university AI challenge</div>
           </div>
@@ -94,17 +95,8 @@ export default function HomePage() {
         <Traces variant="wave" />
         <div className="w">
           <GlassTitle id="exp-title" text="Experience" className="h2" />
-          <p className="sub">Where these systems were built.</p>
-          <div className="tl">
-            {experience.slice().reverse().map((job) => (
-              <div key={job.company} className="job glass dark">
-                <div className="d">{job.dates}</div>
-                <h3>{job.role}</h3>
-                <div className="where">{job.company}, {job.place}</div>
-                <ul>{job.points.slice(0, 2).map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <p className="sub">Where I build these systems today.</p>
+          <Experience full={false} />
         </div>
       </section>
 

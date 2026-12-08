@@ -36,10 +36,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <GlassTitle as="h1" text={project.title} />
           <p className="lede">{project.short}</p>
           <dl className="facts">
-            <div className="glass solid"><dt>When</dt><dd>{project.date}</dd></div>
-            <div className="glass solid"><dt>My role</dt><dd>{project.role}</dd></div>
-            <div className="glass solid"><dt>Core stack</dt><dd>{project.stack.slice(0, 3).join(", ")}</dd></div>
-            <div className="glass solid"><dt>Code</dt><dd>{project.repo ? <a href={project.repo}>View on GitHub</a> : project.codeNote ?? "Available on request"}</dd></div>
+            <div className="glass"><dt>When</dt><dd>{project.date}</dd></div>
+            <div className="glass"><dt>My role</dt><dd>{project.role}</dd></div>
+            <div className="glass"><dt>Core stack</dt><dd>{project.stack.slice(0, 3).join(", ")}</dd></div>
+            <div className="glass"><dt>Code</dt><dd>{project.repo ? <a href={project.repo}>View on GitHub</a> : project.codeNote ?? "Available on request"}</dd></div>
           </dl>
         </div>
       </header>
@@ -104,7 +104,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <section className="sec tight">
         <Aura />
         <div className="w">
-          <div className="layer glass solid" style={{ marginBottom: 20 }}>
+          <div className="layer glass" style={{ marginBottom: 20 }}>
             <h4>Built with</h4>
             <div className="chips">{project.stack.map((s) => <span key={s} className="chip" style={{ fontSize: 14, padding: "6px 12px" }}>{s}</span>)}</div>
           </div>

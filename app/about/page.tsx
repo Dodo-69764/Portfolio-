@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Aura, GlassTitle, Traces } from "../components/Backdrop";
-import { education, experience, skills } from "../content";
+import { Experience } from "../components/Experience";
+import { education, skills } from "../content";
 
 export const metadata: Metadata = {
   title: "About | Danyal Memon",
@@ -32,7 +33,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="portrait glass solid">
-            <div className="img"><Image src="/images/danyal-portrait.webp" alt="Portrait of Danyal Memon" fill sizes="(max-width: 860px) 380px, 40vw" priority /></div>
+            <div className="img"><Image src="/images/danyal-portrait-2026.webp" alt="Portrait of Danyal Memon" fill sizes="(max-width: 860px) 380px, 40vw" priority /></div>
           </div>
         </div>
       </section>
@@ -55,17 +56,8 @@ export default function AboutPage() {
         <Traces variant="wave" />
         <div className="w">
           <GlassTitle text="Experience" className="h2" />
-          <p className="sub">Roles and what I did in them.</p>
-          <div className="tl">
-            {experience.slice().reverse().map((job) => (
-              <div key={job.company} className="job glass dark">
-                <div className="d">{job.dates}</div>
-                <h3>{job.role}</h3>
-                <div className="where">{job.company}, {job.place}</div>
-                <ul>{job.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <p className="sub">What I do day to day.</p>
+          <Experience />
         </div>
       </section>
 
@@ -73,7 +65,7 @@ export default function AboutPage() {
         <Aura />
         <div className="w">
           <GlassTitle text="Education" className="h2" />
-          <div className="edu glass solid" style={{ marginTop: 32 }}>
+          <div className="edu glass" style={{ marginTop: 32 }}>
             <div className="muted">{education.dates}</div>
             <div>
               <h3 style={{ fontSize: 22, fontWeight: 600 }}>{education.school}</h3>

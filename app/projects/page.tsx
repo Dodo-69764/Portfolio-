@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           <p className="sub">Smaller builds from 2024 and 2025, mostly computer vision.</p>
           <div className="earlier">
             {earlierWork.map((item) => (
-              <div key={item.title} className="glass solid"><h3>{item.title}</h3><p>{item.text}</p></div>
+              <div key={item.title} className="glass"><h3>{item.title}</h3><p>{item.text}</p></div>
             ))}
           </div>
         </div>
