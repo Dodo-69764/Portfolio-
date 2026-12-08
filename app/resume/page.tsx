@@ -1,25 +1,30 @@
 import type { Metadata } from "next";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
-import { resumeHref } from "../data";
+import { resumeHref } from "../content";
 
 export const metadata: Metadata = { title: "Resume | Danyal Memon", description: "View or download Danyal Memon's resume." };
 
 export default function ResumePage() {
   return (
-    <main>
-      <SiteHeader />
-      <section className="resume-page page-shell">
-        <div className="split-heading">
-          <div><p className="eyebrow">Resume</p><h1>Experience on paper.</h1></div>
-          <a className="primary-action" href={resumeHref} download>Download PDF</a>
-        </div>
-        <div className="resume-viewer">
-          <iframe src={`${resumeHref}#view=FitH`} title="Danyal Memon resume PDF" />
-          <p>PDF preview unavailable. <a href={resumeHref}>Open the resume directly.</a></p>
+    <>
+      <section className="case-hero">
+        <div className="wrap next-case">
+          <div>
+            <h1 className="title-1">Resume</h1>
+            <p className="lede">One page, updated December 2026.</p>
+          </div>
+          <a className="pill" href={resumeHref} download>Download PDF</a>
         </div>
       </section>
-      <SiteFooter />
-    </main>
+      <section className="section tight" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="resume-frame">
+            <iframe src={`${resumeHref}#view=FitH`} title="Danyal Memon resume" />
+          </div>
+          <p className="small muted" style={{ marginTop: 14 }}>
+            Preview not showing? <a href={resumeHref}>Open the PDF directly</a>.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }
