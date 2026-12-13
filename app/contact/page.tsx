@@ -1,39 +1,38 @@
 import type { Metadata } from "next";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
-import { profile } from "../data";
+import { Aura, GlassTitle, Traces } from "../components/Backdrop";
+import { profile, resumeHref } from "../content";
 
-export const metadata: Metadata = { title: "Contact | Danyal Memon", description: "Contact Danyal Memon by email, WhatsApp, LinkedIn, or GitHub." };
+export const metadata: Metadata = { title: "Contact | Danyal Memon", description: "Contact Danyal Memon by email, WhatsApp, LinkedIn or GitHub." };
 
-const contacts = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "WhatsApp", value: profile.phoneDisplay, href: profile.whatsappHref },
-  { label: "Phone", value: profile.phoneDisplay, href: profile.phoneHref },
-  { label: "LinkedIn", value: "linkedin.com/in/daniyal69764", href: profile.linkedinHref },
-  { label: "GitHub", value: "github.com/dodo-69764", href: profile.githubHref }
+const channels = [
+  { label: "Email, fastest reply", value: profile.email, href: `mailto:${profile.email}`, tint: "tint-amber" },
+  { label: "WhatsApp", value: profile.phoneDisplay, href: profile.whatsappHref, tint: "tint-cyan" },
+  { label: "LinkedIn", value: profile.linkedinDisplay, href: profile.linkedinHref, tint: "tint-blue" },
+  { label: "GitHub", value: profile.githubDisplay, href: profile.githubHref, tint: "" }
 ];
 
 export default function ContactPage() {
   return (
-    <main>
-      <SiteHeader />
-      <section className="contact-page page-shell">
-        <div className="contact-intro">
-          <p className="eyebrow">Contact</p>
-          <h1>Let’s build something intelligent and useful.</h1>
-          <p>{profile.location}. Open to machine learning engineering opportunities, applied AI work, and product-focused collaborations.</p>
-        </div>
-        <div className="contact-list">
-          {contacts.map((contact, index) => (
-            <a key={contact.label} href={contact.href}>
-              <span>0{index + 1} / {contact.label}</span>
-              <strong>{contact.value}</strong>
-              <b aria-hidden="true">↗</b>
-            </a>
-          ))}
+    <>
+      <section className="page-hero">
+        <Aura />
+        <Traces variant="hero" />
+        <div className="w split">
+          <GlassTitle as="h1" text="Let's talk." />
+          <p className="lede">I&rsquo;m based in {profile.location} and open to AI engineering roles, remote or on-site. Send me the problem you&rsquo;re working on and I&rsquo;ll tell you how I would approach it.</p>
         </div>
       </section>
-      <SiteFooter />
-    </main>
+      <section className="sec tight" style={{ paddingTop: 0 }}>
+        <Aura />
+        <div className="w">
+          <div className="contact-grid">
+            {channels.map((c) => (
+              <a key={c.label} href={c.href} className={`glass ${c.tint}`}><span>{c.label}</span><strong>{c.value}</strong></a>
+            ))}
+          </div>
+          <div className="btn-row"><a className="btn" href={resumeHref}>Download resume</a></div>
+        </div>
+      </section>
+    </>
   );
 }
