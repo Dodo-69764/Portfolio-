@@ -17,18 +17,33 @@ export function GlassDefs() {
   );
 }
 
-// Moves the specular highlight on any glass surface to follow the pointer.
+// Moves the specular highlight on any glass surface to follow the pointer,
+// and fades it out once the pointer leaves that surface.
 export function GlassPointer() {
   useEffect(() => {
+    let active: HTMLElement | null = null;
+    const release = () => {
+      if (active) active.style.setProperty("--glow", "0");
+      active = null;
+    };
     const onMove = (event: PointerEvent) => {
-      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(".glass");
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(".glass") ?? null;
+      if (target !== active) release();
       if (!target) return;
       const rect = target.getBoundingClientRect();
       target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
       target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      target.style.setProperty("--glow", "1");
+      active = target;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    document.documentElement.addEventListener("pointerleave", release);
+    window.addEventListener("blur", release);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", release);
+      window.removeEventListener("blur", release);
+    };
   }, []);
   return null;
 }
